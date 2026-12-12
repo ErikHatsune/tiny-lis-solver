@@ -1,12 +1,7 @@
-o=open
-n=next
-from os import*
-from bisect import*
-chdir(getenv('MAKEFUN_INPUT_DIR','/input'))
-f=listdir()[0]
-m=map(int,o(f).read().split())
-g=o(getenv('MAKEFUN_OUTPUT_DIR','/output')+'/'+f[:-2]+'out','w')
-for _ in[0]*n(m):
+import bisect,glob
+f=glob.glob('/input/*')[0]
+g=open('/output'+f[6:-2]+'out','w')
+for l in[*open(f)][2::2]:
  a=[]
- for _ in[0]*n(m):v=n(m);j=bisect_left(a,v);a[j:j+1]=v,
+ for v in map(int,l.split()):j=bisect.bisect(a,v);a[j:j+1]=v+1,
  print(len(a),file=g)
