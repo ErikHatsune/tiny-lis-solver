@@ -1,4 +1,4 @@
-import bisect,glob
+import glob,bisect
 f=glob.glob('/input/*')[0]
 g=open('/output'+f[6:-2]+'out','w')
 for l in[*open(f)][2::2]:
